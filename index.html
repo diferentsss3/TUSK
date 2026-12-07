@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120a22">
+<title>TUSK — музыка без границ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M18 5v14M16 12L6 6v12z" fill="currentColor"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M6 5v14M8 12l10-6v12z" fill="currentColor"/></symbol>
+<symbol id="rep" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+<symbol id="shuf" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3M20 16a3 3 0 1 1-3-3"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="kar" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h12"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</defs></svg>
+<div class="app">
+<aside class="nav" id="nav">
+  <a class="logo" href="#/"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2bf36b" stroke-width="3" stroke-linecap="round"><path d="M6 6h20M16 6v10c0 6-3 10-9 10"/><path d="M26 12c-2 7-6 11-12 14" opacity=".55"/></svg>TU<b>SK</b></a>
+  <a href="#/" data-route="home"><svg class="i"><use href="#home"/></svg>Главная</a>
+  <a href="#/trends" data-route="trends"><svg class="i"><use href="#trend"/></svg>Тренды</a>
+  <a href="#/artists" data-route="artists"><svg class="i"><use href="#user"/></svg>Артисты</a>
+  <h4>Моё</h4>
+  <a href="#/library" data-route="library"><svg class="i"><use href="#heart"/></svg>Избранное</a>
+  <a href="#/my" data-route="my"><svg class="i"><use href="#note"/></svg>Мои треки</a>
+  <a href="#/upload" data-route="upload"><svg class="i"><use href="#up"/></svg>Загрузить трек</a>
+  <a href="#/rules" class="rules" data-route="rules">Правила и жалобы</a>
+</aside>
+<main id="main">
+  <div class="top">
+    <form class="search" id="sform" role="search"><svg class="i"><use href="#srch"/></svg><input name="q" placeholder="Искать треки и артистов…" aria-label="Поиск" maxlength="80"></form>
+    <div id="authbox" class="authbox"></div>
+  </div>
+  <nav class="mnav" id="mnav">
+    <a href="#/" data-route="home">Главная</a><a href="#/trends" data-route="trends">Тренды</a><a href="#/artists" data-route="artists">Артисты</a>
+    <a href="#/library" data-route="library">Избранное</a><a href="#/my" data-route="my">Мои треки</a><a href="#/upload" data-route="upload">Загрузить</a>
+  </nav>
+  <div id="flash"></div>
+  <div id="content"></div>
+</main>
+<aside class="side" id="side"></aside>
+</div>
+
+<div class="kar" id="kar" hidden>
+  <div class="khead"><div class="m" id="kcover"></div><div class="grow"><b id="ktitle"></b><small id="kartist"></small></div><button class="kclose" id="kclose" aria-label="Закрыть">✕</button></div>
+  <div class="klines" id="klines"></div>
+</div>
+
+<div class="player off" id="player">
+  <div class="seek" id="pseek"><i id="pfill"></i></div>
+  <div class="now"><div class="m" id="pcover"></div><div class="nt"><b id="ptitle"></b><a id="partist" href="#/"></a></div></div>
+  <div class="ctl">
+    <button id="pshuf" aria-label="Перемешать" class="hide"><svg class="i"><use href="#shuf"/></svg></button>
+    <button id="pprev" aria-label="Предыдущий"><svg class="i"><use href="#prev"/></svg></button>
+    <button class="big" id="pplay" aria-label="Играть/пауза"><svg class="i ic-play"><use href="#play"/></svg><svg class="i ic-pause"><use href="#pause"/></svg></button>
+    <button id="pnext" aria-label="Следующий"><svg class="i"><use href="#next"/></svg></button>
+    <button id="prep" aria-label="Повтор" class="hide"><svg class="i"><use href="#rep"/></svg></button>
+    <button id="pkar" aria-label="Текст и караоке" title="Текст и караоке"><svg class="i"><use href="#kar"/></svg></button>
+  </div>
+  <div class="rt"><span class="time" id="ptime">0:00 | 0:00</span><button id="plike" class="lk" aria-label="Нравится"><svg class="i"><use href="#heart"/></svg></button><label class="vol hm"><svg class="i"><use href="#vol"/></svg><input type="range" id="pvol" min="0" max="1" step="0.05" value="1" aria-label="Громкость"></label></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
